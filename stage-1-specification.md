@@ -22,7 +22,7 @@ The purpose of this ontology is to determine how the EU AI Act's rules for gener
 
 ### 2.4 Non-functional requirements
 
-_To be written._
+The ontology is written in OWL 2 DL so that a standard reasoner (HermiT) can perform the classifications automatically. Labels and definitions are in English only. It is released under CC BY 4.0, consistent with the licence of the Epoch AI source data, which must be credited. Where suitable terms exist, it aligns with established vocabularies, including the W3C Data Privacy Vocabulary's AI Act extension and PROV-O.
 
 ### 2.5 Competency questions
 
