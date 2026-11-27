@@ -1,0 +1,147 @@
+# Gemini output, run 2 (model shown as 'Neon'), 26 Nov 2026. Inputs: ai_act_articles_51_53.txt, competency_questions.txt and the Commission guidelines PDF, with llm_prompt.txt. Output below is unedited.
+
+# Candidate OWL Ontology Terms
+# Scope: Presumption of GPAI model, presumption of systemic risk, open-source exemption, and downstream modifier becoming provider.
+# Sources: Regulation (EU) 2024/1689 (AI Act) Articles 51 and 53; European Commission Guidelines C(2025) 7719 final.
+
+================================================================================
+1. CLASSES
+================================================================================
+
+- AI Model: Appears in Article 53(2) AI Act and Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act).
+- General-Purpose AI Model: Appears in Article 51(1) and Article 53(1) AI Act, and Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act).
+- General-Purpose AI Model with Systemic Risk: Appears in Article 51(1) and Article 53(2) AI Act, and Guidelines Section 2.3, para 24–25.
+- Research, Development, or Prototyping AI Model: Appears in Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act exclusion for pre-market models).
+- Modified General-Purpose AI Model: Appears in Guidelines Section 3.2, para 57–59 and Section 3.2.2, para 67.
+- AI System: Appears in Article 53(1)(b) AI Act and Guidelines Section 3.1.3, para 53–56.
+- Actor (Natural or Legal Person, Public Authority, Agency, or Other Body): Appears in Guidelines Section 3.1, para 47 (quoting Article 3(3) AI Act) and para 49.
+- Provider (of a General-Purpose AI Model): Appears in Article 53(1) AI Act and Guidelines Section 3.1, para 47 (quoting Article 3(3) AI Act).
+- Downstream Provider (Provider of AI Systems): Appears in Article 53(1)(b) AI Act and Guidelines Section 1, para 2 and Section 3.1.3, para 55.
+- Upstream Actor: Appears in Guidelines Section 3.1.3, para 55–56.
+- Downstream Modifier: Appears in Guidelines Section 3.2, para 57–68.
+- Microenterprise: Appears in Guidelines Section 4.2.2, para 86.
+- High-Impact Capabilities: Appears in Article 51(1)(a) and 51(2) AI Act, and Guidelines Section 2.3.1, para 25 (quoting Article 3(64) AI Act).
+- Systemic Risk: Appears in Article 51(1) and Article 53(2) AI Act, and Guidelines Section 2.3, para 24 (quoting Article 3(65) AI Act).
+- Commission Decision (Designation, Acceptance, or Rejection Decision): Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.3, para 35 and 40, and Section 2.3.4, para 42–44.
+- Qualified Alert: Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.1, para 25 and Section 2.3.4, para 42.
+- Technical Tools and Methodologies (Indicators and Benchmarks): Appears in Article 51(1)(a) and 51(3) AI Act, and Guidelines Section 2.3.1, para 27–28.
+- Modality (Input or Output Modality): Appears in Guidelines Section 2.1, para 15, 17, 19, Section 2.3.3, para 34, and Section 4.2.3, para 89.
+- Training Activity (Large Pre-Training Run, Fine-Tuning / Modification, Synthetic Data Generation, Model Weight Merging / Averaging / Initialisation): Appears in Guidelines Section 2.2, para 22 (footnote 6), Section 3.2, para 57 (footnote 12), and Annex A.1, para 116–118.
+- Excluded Compute Activity (Publicly Accessible Synthetic Data Generation, Purely Diagnostic Processes / Evaluations / Red-Teaming, Exploratory Research / Failed Experiments, Parent Model Distillation Training, Auxiliary Model Training, Activation Recomputation): Appears in Guidelines Annex A.1, para 119.
+- Model Lifecycle: Appears in Guidelines Section 2.2, para 21–23.
+- Market Placement (Placing on the Market / Making Available on the Market): Appears in Guidelines Section 3.1, para 47 (quoting Article 3(9)–(10) AI Act) and Section 3.1.2, para 51.
+- Licence: Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 73–74.
+- Free and Open-Source Licence: Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 73–75.
+- Licence Right: Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 75–79.
+- Disqualifying Licence Restriction (Non-Commercial / Research-Only Limitation, Distribution Prohibition, User Scale Threshold, Separate Commercial Licence Requirement): Appears in Guidelines Section 4.2.1, para 80.
+- Permitted Licence Condition (Attribution, Share-Alike / Comparable Terms, Proportionate Safety-Oriented Restriction, Non-Discriminatory User Verification): Appears in Guidelines Section 4.2.1, para 76–77, 79, and 81.
+- Monetisation Strategy (Dual Licensing, Linked Paid Technical Support/Services, Mandatory Paid Services, Exclusive Paid or Ad-Supported Hosting, Non-Security Personal Data Processing): Appears in Guidelines Section 4.2.2, para 82–84.
+- Optional Paid Service (Premium Versions, Additional Tools, Update Systems, Extensions, Plug-Ins): Appears in Guidelines Section 4.2.2, para 85.
+- Model Parameters and Weights: Appears in Article 53(2) AI Act and Guidelines Section 4.2.3, para 87.
+- Model Architecture Information: Appears in Article 53(2) AI Act and Guidelines Section 4.2.3, para 87.
+- Model Usage Information (Input/Output Modalities, Capabilities, Limitations, Technical Means for Integration): Appears in Article 53(2) AI Act and Guidelines Section 4.2.3, para 87–89.
+- Provider Obligation (Technical Documentation, Downstream Provider Documentation, Authorised Representative, Copyright Policy, Training Content Summary): Appears in Article 53(1)–(2) AI Act and Guidelines Section 4.1, para 70 and 72.
+
+================================================================================
+2. INDIVIDUALS (FIXED VALUES)
+================================================================================
+
+- `$10^{23}$` FLOP: Appears in Guidelines Section 2.1, para 17 (indicative training compute threshold for general-purpose AI models).
+- `$10^{25}$` FLOP: Appears in Article 51(2) AI Act and Guidelines Section 1, para 5 and Section 2.3.1, para 27 (cumulative training compute threshold for presumption of high-impact capabilities).
+- One Third (`1/3`) of Original Model Training Compute: Appears in Guidelines Section 3.2, para 60 (indicative threshold for a downstream modifier to become a provider).
+- One Third (`1/3`) of `$10^{25}$` FLOP: Appears in Guidelines Section 3.2, para 61 (fallback modification threshold when the original model is a GPAI model with systemic risk and its compute is unknown/unestimable).
+- One Third (`1/3`) of `$10^{23}$` FLOP: Appears in Guidelines Section 3.2, para 61 (fallback modification threshold when the original model is a non-systemic-risk GPAI model and its compute is unknown/unestimable).
+- `30%` Overall Error Margin: Appears in Guidelines Annex A.2, para 120 (maximum permitted error margin for training compute estimation).
+- Language (Text, including Code): Appears in Guidelines Section 2.1, para 17 and footnote 3 (modality in the GPAI indicative criterion).
+- Language (Audio, including Speech): Appears in Guidelines Section 2.1, para 17 and footnote 4 (modality in the GPAI indicative criterion).
+- Text-to-Image: Appears in Guidelines Section 2.1, para 17 and 19 (modality in the GPAI indicative criterion).
+- Text-to-Video: Appears in Guidelines Section 2.1, para 17 and 19 (modality in the GPAI indicative criterion).
+- Access (Licence Right): Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 75–76.
+- Usage (Licence Right): Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 75 and 77.
+- Modification (Licence Right): Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 75 and 78.
+- Distribution / Redistribution (Licence Right): Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 75 and 79.
+- European Commission: Appears in Article 51(1)(b) and 51(3) AI Act and Guidelines Section 2.3.3–2.3.4, para 35 and 42.
+- European Artificial Intelligence Office (AI Office): Appears in Article 53(1)(a) and (d) AI Act and Guidelines Section 1, para 6.
+- Scientific Panel: Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.1, para 25 and Section 2.3.4, para 42.
+- Annex XIII (Systemic Risk Designation Criteria): Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.1, para 25 and Section 2.3.4, para 43.
+- Union Market: Appears in Guidelines Section 3.1, para 47–48 and Section 3.1.3, para 55–56.
+- Article 53(1)(a) Technical Documentation Obligation: Appears in Article 53(1)(a) and 53(2) AI Act and Guidelines Section 4.1, para 70.
+- Article 53(1)(b) Downstream Documentation Obligation: Appears in Article 53(1)(b) and 53(2) AI Act and Guidelines Section 4.1, para 70.
+- Article 54 Authorised Representative Obligation: Appears in Guidelines Section 3.1, para 48 and Section 4.1, para 70.
+- Article 53(1)(c) Copyright Policy Obligation: Appears in Article 53(1)(c) AI Act and Guidelines Section 4.1, para 72.
+- Article 53(1)(d) Training Content Summary Obligation: Appears in Article 53(1)(d) AI Act and Guidelines Section 4.1, para 72.
+
+================================================================================
+3. PROPERTIES (ATTRIBUTES WITH VALUES)
+================================================================================
+
+- trainingComputeFLOP (numeric, FLOP): Appears in Guidelines Section 2.1, para 15–17 and Annex A.1, para 115 (compute directly contributing to parameter updates).
+- cumulativeTrainingComputeFLOP (numeric, FLOP): Appears in Article 51(2) AI Act and Guidelines Section 2.3.1, para 27 and Annex A.1, para 115–116.
+- modificationTrainingComputeFLOP (numeric, FLOP): Appears in Guidelines Section 3.2, para 60–61.
+- numberOfParameters (numeric): Appears in Guidelines Section 2.1, para 15–16 and Annex A.2.2, para 129 ($P$).
+- numberOfTrainingTokens (numeric): Appears in Guidelines Annex A.2.2, para 129 ($D$).
+- numberOfHardwareUnits (numeric): Appears in Guidelines Annex A.2.1, para 123–124 ($N$).
+- trainingDurationSeconds (numeric, seconds): Appears in Guidelines Annex A.2.1, para 123–124 ($L$).
+- peakTheoreticalPerformanceFLOPPerSec (numeric, FLOP/second): Appears in Guidelines Annex A.2.1, para 123–124 ($H$).
+- averageGPUUtilisation (numeric, percentage): Appears in Guidelines Annex A.2.1, para 123–124 ($U$).
+- displaysSignificantGenerality (boolean): Appears in Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act) and para 20.
+- capableOfWideRangeOfDistinctTasks (boolean): Appears in Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act) and para 20.
+- trainedWithSelfSupervisionAtScale (boolean): Appears in Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act) and para 15.
+- integrableIntoDownstreamSystems (boolean): Appears in Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act).
+- usedOnlyForResearchDevelopmentOrPrototypingPreMarket (boolean): Appears in Guidelines Section 2.1, para 13 (quoting Article 3(63) AI Act).
+- hasHighImpactCapabilities (boolean): Appears in Article 51(1)(a) and 51(2) AI Act and Guidelines Section 2.3.1, para 25.
+- hasEquivalentCapabilitiesOrImpact (boolean): Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.1, para 25 and Section 2.3.4, para 43.
+- rebuttalArgumentsAcceptedByCommission (boolean): Appears in Guidelines Section 2.3.3, para 35 and 40.
+- isPlacedOnUnionMarket (boolean): Appears in Guidelines Section 3.1, para 47–48 and Section 3.1.2, para 51.
+- isInCourseOfCommercialActivity (boolean): Appears in Guidelines Section 3.1, para 47 (quoting Article 3(10) AI Act).
+- excludesUnionMarketDistributionAndUseUnequivocally (boolean): Appears in Guidelines Section 3.1.3, para 56.
+- actsOnBehalfOfOriginalProvider (boolean): Appears in Guidelines Section 2.2, para 22 and Section 3.2, para 57.
+- hasControlOverModelWeights (boolean): Appears in Guidelines Section 3.2, footnote 13.
+- causesSignificantChangeInGeneralityCapabilitiesOrSystemicRisk (boolean): Appears in Guidelines Section 3.2, para 59.
+- originalTrainingComputeKnownOrEstimable (boolean): Appears in Guidelines Section 3.2, para 61.
+- isMicroenterprise (boolean): Appears in Guidelines Section 4.2.2, para 86.
+- requiresMonetaryCompensation (boolean): Appears in Guidelines Section 4.2.2, para 82.
+- isMonetised (boolean): Appears in Guidelines Section 4.2.2, para 82–85.
+- requiresPersonalDataProcessing (boolean): Appears in Guidelines Section 4.2.2, para 84.
+- personalDataProcessingStrictlyLimitedToSecurityWithoutCommercialGain (boolean): Appears in Guidelines Section 4.2.2, para 84.
+- isPubliclyAvailable (boolean): Appears in Article 53(2) AI Act and Guidelines Section 4.2.3, para 87–88.
+- enablesAccessUsageModificationAndDistribution (boolean): Appears in Guidelines Section 4.2.3, para 88 (clarity, specificity, and format of publicly available info).
+- isProportionateObjectiveAndNonDiscriminatory (boolean): Appears in Guidelines Section 4.2.1, para 76 and 81 (condition for permitted safety/security restrictions).
+- isPubliclyAccessibleSyntheticData (boolean): Appears in Guidelines Annex A.1, para 117 and 119.
+- directlyContributesToParameterUpdates (boolean): Appears in Guidelines Annex A.1, para 115–116.
+
+================================================================================
+4. RELATIONSHIPS BETWEEN THINGS
+================================================================================
+
+- hasProvider (General-Purpose AI Model -> Provider): Appears in Article 53(1) AI Act and Guidelines Section 3.1, para 47–50.
+- developedBy (AI Model -> Actor): Appears in Guidelines Section 3.1, para 47 (quoting Article 3(3) AI Act) and para 49.
+- developedOnBehalfOf (AI Model -> Actor): Appears in Guidelines Section 3.1, para 47 and para 49.
+- placesOnMarket (Provider -> General-Purpose AI Model): Appears in Guidelines Section 3.1, para 47–49.
+- placedOnMarketIn (General-Purpose AI Model / AI System -> Union Market): Appears in Guidelines Section 3.1, para 47–48 and Section 3.1.3, para 55–56.
+- integratedInto (General-Purpose AI Model -> AI System): Appears in Article 53(1)(b) AI Act and Guidelines Section 3.1.3, para 53–56.
+- madeAvailableTo (General-Purpose AI Model -> Actor): Appears in Guidelines Section 3.1.3, para 55–56.
+- isModificationOf (Modified General-Purpose AI Model -> General-Purpose AI Model): Appears in Guidelines Section 3.2, para 57–61 and 67.
+- modifiedBy (Modified General-Purpose AI Model -> Downstream Modifier): Appears in Guidelines Section 3.2, para 57–61.
+- partOfLifecycleOf (Training Activity -> General-Purpose AI Model): Appears in Guidelines Section 2.2, para 22.
+- generatesModality (AI Model -> Modality): Appears in Guidelines Section 2.1, para 17 and 19.
+- hasTrainingActivity (AI Model -> Training Activity): Appears in Guidelines Annex A.1, para 116–118.
+- combinesWeightsFrom (AI Model -> AI Model): Appears in Guidelines Annex A.1, para 118.
+- hasHighImpactCapabilities (General-Purpose AI Model -> High-Impact Capabilities): Appears in Article 51(1)(a) and 51(2) AI Act, and Guidelines Section 2.3.1, para 25.
+- presentsSystemicRisk (General-Purpose AI Model with Systemic Risk -> Systemic Risk): Appears in Article 51(1) AI Act and Guidelines Section 2.3, para 24 and Section 2.3.3, para 32.
+- evaluatedBy (General-Purpose AI Model -> Technical Tools and Methodologies): Appears in Article 51(1)(a) AI Act and Guidelines Section 2.3.1, para 27.
+- classifiedByDecision (General-Purpose AI Model -> Commission Decision): Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.3, para 40 and Section 2.3.4, para 42–44.
+- issuedBy (Commission Decision -> European Commission; Qualified Alert -> Scientific Panel): Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.4, para 42.
+- triggeredByAlert (Commission Decision -> Qualified Alert): Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.4, para 42.
+- assessedAgainstCriteria (General-Purpose AI Model -> Annex XIII): Appears in Article 51(1)(b) AI Act and Guidelines Section 2.3.4, para 43.
+- releasedUnderLicence (General-Purpose AI Model -> Licence): Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 73.
+- grantsRight (Licence -> Licence Right): Appears in Article 53(2) AI Act and Guidelines Section 4.2.1, para 73 and 75–79.
+- hasDisqualifyingRestriction (Licence -> Disqualifying Licence Restriction): Appears in Guidelines Section 4.2.1, para 80.
+- hasPermittedCondition (Licence -> Permitted Licence Condition): Appears in Guidelines Section 4.2.1, para 76–77, 79, and 81.
+- subjectToMonetisationStrategy (General-Purpose AI Model -> Monetisation Strategy): Appears in Guidelines Section 4.2.2, para 82–84.
+- accompaniedByOptionalService (General-Purpose AI Model -> Optional Paid Service): Appears in Guidelines Section 4.2.2, para 85.
+- hasParametersAndWeights (AI Model -> Model Parameters and Weights): Appears in Article 53(2) AI Act and Guidelines Section 4.2.3, para 87.
+- hasArchitectureInformation (AI Model -> Model Architecture Information): Appears in Article 53(2) AI Act and Guidelines Section 4.2.3, para 87.
+- hasUsageInformation (AI Model -> Model Usage Information): Appears in Article 53(2) AI Act and Guidelines Section 4.2.3, para 87–89.
+- exemptFromObligation (Provider -> Provider Obligation): Appears in Article 53(2) AI Act and Guidelines Section 4.1, para 70 and 72.
+- subjectToObligation (Provider -> Provider Obligation): Appears in Article 53(1) AI Act and Guidelines Section 4.1, para 72.

@@ -1,0 +1,14 @@
+What categories of AI model does the ontology distinguish under the AI Act's general-purpose AI rules?
+What types of release can an AI model have?
+Which models presumed to carry systemic risk were released before 2 August 2025 and must therefore comply by 2 August 2027?
+Which organisation developed a given model, in which country is it based, and which model was it fine-tuned from?
+How many models presumed to carry systemic risk has each organisation developed?
+For a given fine-tuned model, does the organisation that modified it become a provider?
+Which presumed classifications rest on training figures that Epoch rates as speculative?
+How many general-purpose AI models does each sector develop?
+Can a model be both presumed to carry systemic risk and qualify for the open-source exemption?
+Can a model be presumed to carry systemic risk without being a general-purpose AI model?
+Is an AI model an information artefact rather than a physical object?
+Is fine-tuning represented as an event, or as a relationship between two models?
+Is every AI model necessarily developed by at least one organisation?
+Is every general-purpose AI model necessarily one that generates text, speech, images or video?

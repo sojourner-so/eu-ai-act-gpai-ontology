@@ -1,0 +1,5 @@
+You are a knowledge engineer helping me build an OWL ontology. I have attached three texts: Articles 51 and 53 of the EU AI Act, and the European Commission's guidelines on general-purpose AI models, C(2025) 7719 final.
+
+Using only these texts, extract the candidate terms an ontology would need to decide, for a given AI model, whether it is presumed to be a general-purpose AI model, whether it is presumed to carry systemic risk, whether it qualifies for the open-source exemption, and whether an organisation that modifies it becomes its provider.
+
+Give four lists: classes, individuals (fixed values), properties (attributes with values), and relationships between things. For each term, give one line saying where in the texts it appears. Do not add any term that is not grounded in the texts.

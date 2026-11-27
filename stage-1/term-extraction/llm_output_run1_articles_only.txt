@@ -1,0 +1,115 @@
+NOTE ON ATTACHED TEXTS
+----------------------
+The prompt references three texts: Articles 51 and 53 of the EU AI Act, and the European Commission's guidelines on general-purpose AI models, C(2025) 7719 final. Only `ai_act_articles_51_53.txt` (Articles 51 and 53 of the EU AI Act) was attached; the European Commission's guidelines C(2025) 7719 final were not attached. (A separate file, `competency_questions.txt`, was attached, which is not one of the three source texts.)
+
+Following the instruction not to add any term that is not grounded in the texts, the lists below are extracted strictly from `ai_act_articles_51_53.txt`. As a result:
+- Terms for deciding whether a model is presumed to carry systemic risk (Article 51) and whether it qualifies for the open-source exemption (Article 53(2)) are covered below.
+- Terms for deciding whether a model is presumed to be a general-purpose AI model and whether an organisation that modifies a model becomes its provider are not defined in Articles 51 and 53 and therefore cannot be extracted without C(2025) 7719 final.
+
+
+1. CLASSES
+----------
+- AI model
+  Appears in Article 53(2) ("providers of AI models that are released under a free and open-source licence").
+- General-purpose AI model
+  Appears in Article 51(1), Article 51(2), and Article 53(1) ("A general-purpose AI model shall be classified...").
+- General-purpose AI model with systemic risk
+  Appears in Article 51(1) and Article 53(2) ("classified as a general-purpose AI model with systemic risk"; "general-purpose AI models with systemic risks").
+- Provider (including provider of AI models / provider of general-purpose AI models)
+  Appears in Article 53(1), Article 53(2), Article 53(3), and Article 53(4) ("Providers of general-purpose AI models"; "providers of AI models").
+- Free and open-source licence
+  Appears in Article 53(2) ("released under a free and open-source licence that allows for the access, usage, modification, and distribution of the model").
+- Model parameters
+  Appears in Article 53(2) ("whose parameters, including the weights... are made publicly available").
+- Model weights
+  Appears in Article 53(2) ("parameters, including the weights").
+- Information on model architecture
+  Appears in Article 53(2) ("the information on the model architecture... are made publicly available").
+- Information on model usage
+  Appears in Article 53(2) ("the information on model usage, are made publicly available").
+- Commission decision
+  Appears in Article 51(1)(b) ("based on a decision of the Commission, ex officio or following a qualified alert from the scientific panel").
+- Qualified alert
+  Appears in Article 51(1)(b) ("following a qualified alert from the scientific panel").
+- Technical tool or methodology
+  Appears in Article 51(1)(a) ("evaluated on the basis of appropriate technical tools and methodologies").
+- Indicator
+  Appears in Article 51(1)(a) and Article 51(3) ("including indicators and benchmarks").
+- Benchmark
+  Appears in Article 51(1)(a) and Article 51(3) ("including indicators and benchmarks").
+- Delegated act
+  Appears in Article 51(3) ("The Commission shall adopt delegated acts in accordance with Article 97 to amend the thresholds").
+- Provider obligation (under Article 53(1)(a) and (b))
+  Appears in Article 53(1)(a), Article 53(1)(b), and Article 53(2) ("The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models...").
+
+
+2. INDIVIDUALS (FIXED VALUES)
+-----------------------------
+- 10^25 (training compute threshold)
+  Appears in Article 51(2) ("cumulative amount of computation used for its training measured in floating point operations is greater than 10^25").
+- Floating point operations (unit of computation)
+  Appears in Article 51(2) ("measured in floating point operations").
+- European Commission ("the Commission")
+  Appears in Article 51(1)(b), Article 51(3), Article 53(3), and Article 53(4) ("based on a decision of the Commission").
+- Scientific panel
+  Appears in Article 51(1)(b) ("following a qualified alert from the scientific panel").
+- Annex XIII (criteria for equivalent capabilities or impact)
+  Appears in Article 51(1)(b) ("having regard to the criteria set out in Annex XIII").
+- Access (licence permission)
+  Appears in Article 53(2) ("allows for the access, usage, modification, and distribution of the model").
+- Usage (licence permission)
+  Appears in Article 53(2) ("allows for the access, usage, modification, and distribution of the model").
+- Modification (licence permission)
+  Appears in Article 53(2) ("allows for the access, usage, modification, and distribution of the model").
+- Distribution (licence permission)
+  Appears in Article 53(2) ("allows for the access, usage, modification, and distribution of the model").
+- Ex officio (basis for a Commission decision)
+  Appears in Article 51(1)(b) ("based on a decision of the Commission, ex officio or following a qualified alert").
+
+
+3. PROPERTIES (ATTRIBUTES WITH VALUES)
+--------------------------------------
+- cumulativeTrainingCompute (numeric value in floating point operations)
+  Appears in Article 51(2) ("the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25").
+- hasHighImpactCapabilities (boolean)
+  Appears in Article 51(1)(a) and Article 51(2) ("it has high impact capabilities"; "presumed to have high impact capabilities").
+- hasEquivalentCapabilitiesOrImpact (boolean)
+  Appears in Article 51(1)(b) ("it has capabilities or an impact equivalent to those set out in point (a)").
+- isFreeAndOpenSource (boolean, on a licence)
+  Appears in Article 53(2) ("released under a free and open-source licence").
+- isPubliclyAvailable (boolean, on parameters/weights, architecture information, and usage information)
+  Appears in Article 53(2) ("whose parameters, including the weights, the information on the model architecture, and the information on model usage, are made publicly available").
+- isExOfficio (boolean, on a Commission decision)
+  Appears in Article 51(1)(b) ("based on a decision of the Commission, ex officio or following a qualified alert").
+- qualifiesForOpenSourceExemption (boolean, whether the exception to Article 53(1)(a) and (b) applies)
+  Appears in Article 53(2) ("The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models... This exception shall not apply to general-purpose AI models with systemic risks.").
+
+
+4. RELATIONSHIPS BETWEEN THINGS
+-------------------------------
+- hasProvider (AI model / general-purpose AI model -> Provider)
+  Appears in Article 53(1) and Article 53(2) ("Providers of general-purpose AI models"; "providers of AI models").
+- releasedUnderLicence (AI model -> Free and open-source licence)
+  Appears in Article 53(2) ("AI models that are released under a free and open-source licence").
+- allowsPermission (Free and open-source licence -> Access / Usage / Modification / Distribution)
+  Appears in Article 53(2) ("a free and open-source licence that allows for the access, usage, modification, and distribution of the model").
+- hasParameters (AI model -> Model parameters)
+  Appears in Article 53(2) ("whose parameters, including the weights...").
+- includesWeights (Model parameters -> Model weights)
+  Appears in Article 53(2) ("parameters, including the weights").
+- hasArchitectureInformation (AI model -> Information on model architecture)
+  Appears in Article 53(2) ("whose... information on the model architecture...").
+- hasUsageInformation (AI model -> Information on model usage)
+  Appears in Article 53(2) ("whose... information on model usage...").
+- evaluatedOnBasisOf (General-purpose AI model -> Technical tool or methodology / Indicator / Benchmark)
+  Appears in Article 51(1)(a) ("evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks").
+- classifiedByDecision (General-purpose AI model -> Commission decision)
+  Appears in Article 51(1)(b) ("classified as a general-purpose AI model with systemic risk if... based on a decision of the Commission").
+- issuedBy (Commission decision -> European Commission; Qualified alert -> Scientific panel)
+  Appears in Article 51(1)(b) ("decision of the Commission"; "qualified alert from the scientific panel").
+- followsAlert (Commission decision -> Qualified alert)
+  Appears in Article 51(1)(b) ("following a qualified alert from the scientific panel").
+- hasRegardToCriteria (Commission decision -> Annex XIII)
+  Appears in Article 51(1)(b) ("having regard to the criteria set out in Annex XIII").
+- exemptFromObligation (Provider -> Provider obligation under Article 53(1)(a) and (b))
+  Appears in Article 53(2) ("The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models...").
