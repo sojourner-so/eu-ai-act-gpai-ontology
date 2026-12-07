@@ -1,0 +1,14 @@
+# VCQ2: Can a model be presumed to carry systemic risk without being a general-purpose AI model?
+# Expected: false (SystemicRiskModel is a subclass of GeneralPurposeAIModel; no counter-example in the data).
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+ASK {
+  { ?m a aim:SystemicRiskModel FILTER NOT EXISTS { ?m a aim:GeneralPurposeAIModel } }
+  UNION
+  { FILTER NOT EXISTS { aim:SystemicRiskModel rdfs:subClassOf aim:GeneralPurposeAIModel } }
+}

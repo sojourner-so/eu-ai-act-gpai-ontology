@@ -1,0 +1,17 @@
+# SCQ3: Which models presumed to carry systemic risk were released before 2 August 2025 and must comply by 2 August 2027?
+# Expected: 15 models, from GPT-4 (Mar 2023, 2023-03-15) to Grok 4 (2025-07-09), all with the 2 August 2027 deadline.
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?model ?releaseDate ?deadline WHERE {
+  ?m a aim:SystemicRiskModel ;
+     rdfs:label ?model ;
+     aim:releaseDate ?releaseDate .
+  FILTER (?releaseDate < "2025-08-02T00:00:00Z"^^xsd:dateTime)
+  OPTIONAL { ?m aim:hasComplianceDeadline/aim:deadlineDate ?deadline }
+}
+ORDER BY ?releaseDate

@@ -1,0 +1,16 @@
+# RCQ4: Which presumed classifications come from records that Epoch rates as speculative?
+# Expected: 24 general-purpose AI models.
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?model ?trainingCompute WHERE {
+  ?m a aim:GeneralPurposeAIModel ;
+     aim:hasComputeConfidence aim:Speculative ;
+     rdfs:label ?model ;
+     aim:trainingCompute ?trainingCompute .
+}
+ORDER BY DESC(?trainingCompute)

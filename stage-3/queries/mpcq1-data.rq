@@ -1,0 +1,13 @@
+# MpCQ1, part 2 (data): models whose developer Epoch does not record.
+# Expected: 12 (11 in scope + 1 parent). Under the open world this is not a contradiction: the axiom says a developer exists, the data does not name it.
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT (COUNT(DISTINCT ?m) AS ?modelsWithoutRecordedDeveloper) WHERE {
+  ?m a aim:AIModel .
+  FILTER NOT EXISTS { ?m aim:developedBy ?org }
+}

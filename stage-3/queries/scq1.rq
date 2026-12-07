@@ -1,0 +1,16 @@
+# SCQ1: What categories of AI model does the ontology distinguish under the AI Act GPAI rules?
+# Uses the inferred class hierarchy exported by the reasoner (aim-inferred.ttl).
+# Expected: general-purpose AI model, systemic-risk model, open-source exempt model, substantially modified model.
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?category ?label WHERE {
+  ?category rdfs:subClassOf* aim:GeneralPurposeAIModel ;
+            rdfs:label ?label .
+  FILTER (isIRI(?category))
+}
+ORDER BY ?label

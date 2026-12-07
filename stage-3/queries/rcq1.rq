@@ -1,0 +1,22 @@
+# RCQ1: Which organisation developed a given model, in which country is it based, and which model was it fine-tuned from?
+# Example model: Emu3.5. Expected: Beijing Academy of Artificial Intelligence / BAAI; China; Qwen3-32B, Whisper v2.
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?model
+       (GROUP_CONCAT(DISTINCT ?orgName; separator="; ") AS ?developers)
+       (GROUP_CONCAT(DISTINCT ?countryName; separator="; ") AS ?countries)
+       (GROUP_CONCAT(DISTINCT ?parentName; separator="; ") AS ?parents)
+WHERE {
+  VALUES ?model { "Emu3.5"@en }
+  ?m rdfs:label ?model ;
+     aim:developedBy ?org .
+  ?org rdfs:label ?orgName .
+  OPTIONAL { ?org aim:basedIn/rdfs:label ?countryName }
+  OPTIONAL { ?m aim:fineTunedFrom/rdfs:label ?parentName }
+}
+GROUP BY ?model

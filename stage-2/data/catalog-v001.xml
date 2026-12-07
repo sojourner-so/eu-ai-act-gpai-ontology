@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Lets Protégé find the schema imported by aim-data.ttl locally (its IRI does not resolve on the web). -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="aim-schema" name="http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim" uri="../aim.ttl"/>
+</catalog>

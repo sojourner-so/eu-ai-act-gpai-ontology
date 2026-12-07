@@ -39,7 +39,7 @@ Question types follow Keet and Khan (2025), templates follow CLaRO (Keet, Mahlaz
 | RCQ2 | How many models presumed to carry systemic risk has each organisation developed? | How many [SystemicRiskModel] has property [developedBy] with each [Organisation]? | 3 | 2 | Low | OpenAI 5, xAI 3, four others 2 each |
 | RCQ3 | For a given fine-tuned model, does the organisation that modified it become a provider? | Is [AIModel] a [SubstantiallyModifiedModel]? | 1 | 3, 5 | High | Emu3.5: yes (BAAI); Code Llama-70B: no (same developer) |
 | RCQ4 | Which presumed classifications come from records that Epoch rates as speculative? | Which [AIModel] has property [hasComputeConfidence] with [Speculative]? | 3 | 1, 2 | Medium | 24 models |
-| RCQ5 | How many general-purpose AI models does each sector develop? | How many [GeneralPurposeAIModel] has property [developedBy] with each [OrganisationType]? (via [hasOrganisationType]) | 3 | 1 | Low | Industry 300, Academia 36, Government 14, Research collective 10 |
+| RCQ5 | How many general-purpose AI models does each sector develop? | How many [GeneralPurposeAIModel] has property [developedBy] with each [OrganisationType]? (via [hasOrganisationType]) | 3 | 1 | Low | Industry 299, Academia 35, Government 14, Research collective 10 |
 | VCQ1 | Can a model be both presumed to carry systemic risk and qualify for the open-source exemption? | Can [A] also be [B]? | 1, 2 | 2, 4 | High | No: the classes are disjoint |
 | VCQ2 | Can a model be presumed to carry systemic risk without being a general-purpose AI model? | Is [A] a subclass of [B]? | 2 | 1, 2 | High | No: SystemicRiskModel is a subclass of GeneralPurposeAIModel |
 | FCQ1 | Is an AI model an information artefact rather than a physical object? | Is [A] a subclass of [B]? | all | n/a | Low | Yes: an IAO information content entity |
@@ -76,7 +76,7 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 | trainingCompute | ✓ training compute | ≈ trainingComputeFLOP | Guidelines; Epoch |
 | fineTuneCompute | ≈ compute | ≈ modificationTrainingComputeFLOP | Guidelines 3.2; Epoch |
 | releaseDate | ≈ place, market | ≈ placedOnMarketIn | Epoch |
-| complianceDeadline | – | – | Art. 111(3), 113 |
+| ComplianceDeadline, hasComplianceDeadline, deadlineDate | – | – | Art. 111(3), 113 |
 | hasComputeConfidence, hasOrganisationType, basedIn, sourceLink, epochLastModified | – | – | Epoch |
 | *Rejected:* Provider | ✓ | ✓ | Role fixed by R3 (4.1) |
 | *Rejected:* AI system, downstream provider | ≈ AI system | ✓ | Out of scope (2.2) |
@@ -101,6 +101,7 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 | OutputModality | A kind of content a model can produce: text, speech, image or video. | Adapted from Commission GPAI guidelines (2025) | Up from data | Model |
 | ComputeConfidence | How reliable Epoch AI considers a model's recorded figures to be. | Adapted from Epoch AI, "Confidence" | Up from data | Data quality |
 | Country | The country in which an organisation is based. Each country is linked to its Wikidata entry, so further facts, such as EU membership, can be retrieved. | Own definition; term from Epoch AI, "Country (of organization)" | Up from data | Developer |
+| ComplianceDeadline | The date from which the AI Act's general-purpose AI obligations apply to a model: 2 August 2027 for models placed on the market before 2 August 2025, and 2 August 2025 for all later ones. | AI Act Art. 111(3), 113 | Down from the Act | Legal |
 
 **Individuals (fixed values)**
 
@@ -120,6 +121,8 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 | Likely | ComputeConfidence | Same method as Confident but less reliable inputs; within a factor of 10. | Adapted from Epoch AI |
 | Speculative | ComputeConfidence | Epoch's best guess; within a factor of 30. | Adapted from Epoch AI |
 | Unknown | ComputeConfidence | Too little information for even a speculative estimate. | Adapted from Epoch AI |
+| Deadline2025 | ComplianceDeadline | 2 August 2025, the deadline for models placed on the market on or after that date. | AI Act Art. 113(b) |
+| Deadline2027 | ComplianceDeadline | 2 August 2027, the deadline for models placed on the market before 2 August 2025. | AI Act Art. 111(3) |
 
 **Object properties (links between things)**
 
@@ -132,6 +135,7 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 | hasComputeConfidence | AIModel → ComputeConfidence | Links a model to Epoch's confidence in its figures. Epoch rates the most uncertain of training compute, parameters and dataset size, so the compute figure is at least this reliable. | Adapted from Epoch AI; values from Epoch "Confidence" | Data quality |
 | hasOrganisationType | Organisation → OrganisationType | Links an organisation to its sector. | Own definition; values from Epoch "Organization categorization" | Developer |
 | basedIn | Organisation → Country | Links an organisation to the country where it is based. | Own definition; values from Epoch "Country (of organization)" | Developer |
+| hasComplianceDeadline | AIModel → ComplianceDeadline | Links a model to the date from which the AI Act's general-purpose AI obligations apply to it. The reasoner assigns it from the model's release date (rule R6). | AI Act Art. 111(3); inferred (R6) | Legal |
 
 **Data properties (values)**
 
@@ -140,7 +144,7 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 | trainingCompute | AIModel | number (FLOP) | Total computation used to train the model, counted in FLOP (individual floating-point calculations). For a fine-tuned model it includes its parent's training. | Own definition; values from Epoch "Training compute (FLOP)" | Model |
 | fineTuneCompute | AIModel | number (FLOP) | Computation used only for a fine-tuned model's extra training, in FLOP. | Own definition; values from Epoch "Finetune compute (FLOP)" | Model |
 | releaseDate | AIModel | date-time | The date the model was first published, stored at midnight UTC because OWL reasoners compare date-times but not plain dates. | Own definition; values from Epoch "Publication date" | Model |
-| complianceDeadline | AIModel | date-time | The date from which the AI Act's general-purpose AI obligations apply to the model: 2 August 2025 for models placed on the market on or after that date, and 2 August 2027 for models placed on the market before it. | AI Act Art. 111(3); inferred (R6) | Legal |
+| deadlineDate | ComplianceDeadline | date-time | The calendar date of a compliance deadline, stored at midnight UTC. | Own definition | Legal |
 | sourceLink | AIModel | web address | The paper or announcement Epoch AI cites for the model, so its figures can be checked at source. | Own definition; values from Epoch "Link" | Data quality |
 | epochLastModified | AIModel | date-time | When Epoch AI last updated the model's record; used to judge how current the data is. | Own definition; values from Epoch "Last modified" | Data quality |
 
@@ -150,16 +154,16 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 
 | Epoch column | Ontology term | How the value is converted |
 |---|---|---|
-| Model | AIModel (individual) | One individual per row; the name becomes its label |
-| Organization | developedBy → Organisation | One link per organisation; joint developments get several links |
-| Organization categorization | hasOrganisationType | Matched to the OrganisationType value of the same name; blank → no value |
-| Country (of organization) | basedIn → Country | Split, duplicates removed, each country linked to its Wikidata entry |
+| Model | AIModel (individual) | One individual per row; the name becomes its label (a repeated name gets its own individual) |
+| Organization | developedBy → Organisation | One link per organisation, splitting at commas not followed by a space (so "Co., Ltd." stays whole); joint developments get several links |
+| Organization categorization | hasOrganisationType | Matched to the organisations in listed order; where the lists differ in length, taken from the same organisation's other Epoch records; blank → no value |
+| Country (of organization) | basedIn → Country | Matched to organisations as for categorization; each country linked to its Wikidata entry; "Multinational" → no value |
 | Model accessibility | hasReleaseType | Matched to one of the five release types; blank → no value; "Unreleased" and "Limited access" rows are excluded |
-| Domain, Task | generates | Keyword mapping: language tasks → Text; image generation → Image; speech generation → Speech; video generation → Video |
+| Domain, Task | generates | Text when a task produces text (36 tasks, listed in `stage-2/scripts/build_kg.py`); speech synthesis → Speech; text-to-image or image generation → Image; text-to-video or video generation → Video |
 | Training compute (FLOP) | trainingCompute | Stored as a number; left empty when Epoch gives no figure |
 | Finetune compute (FLOP) | fineTuneCompute | Stored as a number; only for fine-tuned models. The script reports any model whose total compute differs from its parent's plus this, without changing Epoch's figures |
 | Base model | fineTunedFrom | Despite its name, this column holds the **parent** model, not a model trained from scratch. Where two parents are listed, both are linked |
-| Publication date | releaseDate, complianceDeadline | Stored as a date-time at midnight UTC; deadline inferred from it (rule R6) |
+| Publication date | releaseDate; hasComplianceDeadline | Stored as a date-time at midnight UTC; the deadline is inferred from it (rule R6) |
 | Link | sourceLink | One value per web address; blank → no value |
 | Last modified | epochLastModified | Stored as a date-time |
 | Confidence | hasComputeConfidence | Matched to the value of the same name; blank → no value |
@@ -183,21 +187,21 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 | R3 Provider shift | FineTunedModel and GeneralPurposeAIModel, fineTuneCompute > ⅓ of a parent's trainingCompute, developed by a different organisation from that parent | SubstantiallyModifiedModel | SPARQL rule (OWL cannot compare two models' numbers) |
 | R4 Exemption | GeneralPurposeAIModel, hasReleaseType OpenUnrestricted, trainingCompute ≤ 10²⁵ | OpenSourceExemptModel | OWL reasoner |
 | R5 Fine-tuned | has a fineTunedFrom link | FineTunedModel | OWL reasoner |
-| R6 Deadline | releaseDate before 2 Aug 2025 | complianceDeadline = 2 Aug 2027; otherwise 2 Aug 2025 | OWL reasoner |
+| R6 Deadline | GeneralPurposeAIModel and releaseDate before 2 Aug 2025 (or on/after it) | hasComplianceDeadline Deadline2027 (or Deadline2025) | OWL reasoner |
 
 
 ### 3.3 Diagram
 
 The diagram uses Chowlk (Chávez-Feria et al., 2022), a UML-based notation for OWL; its editable source is `stage-1/conceptual-model.drawio`.
 
-![Conceptual model](stage-1/conceptual-model.png)
+<!-- Diagram image removed 6 Dec: re-export from stage-1/conceptual-model.drawio when the diagram is final -->
 
 
 ## 4. Design patterns and reuse
 
 ### 4.1 Ontology design patterns
 
-Release type, output modality, compute confidence and organisation type follow the value-set pattern (Rector, 2005): each class is a closed list of individuals, so a release type is a value a model has, not a kind of model. The legal categories follow Rector's (2003) normalisation: simple asserted hierarchies stay separate, and the regulatory classes are defined by necessary and sufficient conditions so the reasoner assigns models to them. I rejected two patterns. The n-ary relation pattern would record each fine-tuning as an event holding its compute, but one derivation link with an extra-training value answers every CQ more simply. MODL's AgentRole pattern (Shimizu, Hirt and Hitzler, 2019) fits provider, a role an organisation holds for a specific model, but rule R3 fully determines that role, so a role class would answer no further CQ.
+Release type, output modality, compute confidence, organisation type and compliance deadline follow the value-set pattern (Rector, 2005): each class is a closed list of individuals, so a release type is a value a model has, not a kind of model. The legal categories follow Rector's (2003) normalisation: simple asserted hierarchies stay separate, and the regulatory classes are defined by necessary and sufficient conditions so the reasoner assigns models to them. I rejected two patterns. The n-ary relation pattern would record each fine-tuning as an event holding its compute, but one derivation link with an extra-training value answers every CQ more simply. MODL's AgentRole pattern (Shimizu, Hirt and Hitzler, 2019) fits provider, a role an organisation holds for a specific model, but rule R3 fully determines that role, so a role class would answer no further CQ.
 
 ### 4.2 Alignment
 

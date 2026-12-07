@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ "Edit" if model else "Add" }} a model</h1>
+<form method="post">
+{% if model %}<input type="hidden" name="iri" value="{{ iri }}">{% endif %}
+<label>Name <input name="name" required value="{{ model.name if model else '' }}"></label>
+<label>Developer organisation(s)
+<select name="orgs" multiple size="6">{% for o in orgs %}<option value="{{ o[0] }}"
+{% if model and o[0] in model.orgs.split() %}selected{% endif %}>{{ o[1] }}</option>{% endfor %}</select></label>
+<label>Outputs {% for g in modalities %}<input type="checkbox" name="modalities" value="{{ g }}"
+{% if (model and g in model.gens) or (not model and g == 'Text') %}checked{% endif %}> {{ g }} {% endfor %}</label>
+<label>Training compute in FLOP (e.g. 2.1e25) <input name="compute" value="{{ model.compute if model else '' }}"></label>
+<label>Release date <input name="release_date" placeholder="YYYY-MM-DD" value="{{ model.release[:10] if model else '' }}"></label>
+<label>Release type <select name="release_type"><option value="">unknown</option>{% for r in release_types %}
+<option {% if model and model.rt.endswith(r) %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+<label>Epoch confidence <select name="confidence"><option value="">none</option>{% for c in confidence %}
+<option {% if model and model.conf.endswith(c) %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+<label>Fine-tuned from (optional)
+<select name="parents" multiple size="6">{% for p in parents %}<option value="{{ p[0] }}"
+{% if model and p[0] in model.parents.split() %}selected{% endif %}>{{ p[1] }}</option>{% endfor %}</select></label>
+<label>Fine-tune compute in FLOP (optional) <input name="ft_compute" value="{{ model.ftCompute if model else '' }}"></label>
+<p><button>Save</button></p></form>
+<p class="muted">On save, the app re-applies rules R1 to R6 to this model with SPARQL.</p>{% endblock %}

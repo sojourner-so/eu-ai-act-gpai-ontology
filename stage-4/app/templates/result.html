@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ cq.title }}</h1><p class="muted">{{ cq.expected }}</p>
+{% if error %}<p><b>Query failed:</b> {{ error }}</p>
+{% elif result.ask is defined %}<p>Answer: <b>{{ "true" if result.ask else "false" }}</b></p>
+{% else %}<p>{{ result.rows|length }} row(s)</p>
+<table><tr>{% for c in result.cols %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for r in result.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>{% endif %}
+<details><summary>SPARQL</summary><pre>{{ cq.query }}</pre></details>{% endblock %}

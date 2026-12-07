@@ -1,0 +1,16 @@
+# RCQ5: How many general-purpose AI models does each sector develop?
+# A jointly developed model counts once per sector. Expected: Industry 299, Academia 35, Government 14, Research collective 10.
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?sector (COUNT(DISTINCT ?m) AS ?models) WHERE {
+  ?m a aim:GeneralPurposeAIModel ;
+     aim:developedBy/aim:hasOrganisationType ?type .
+  ?type rdfs:label ?sector .
+}
+GROUP BY ?sector
+ORDER BY DESC(?models)

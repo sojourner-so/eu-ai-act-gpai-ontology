@@ -1,0 +1,19 @@
+# RCQ3: For a given fine-tuned model, does the organisation that modified it become a provider?
+# Run AFTER r3-substantial-modification.ru. Where substantiallyModified is true, the developer listed is the new provider.
+# Expected: Emu3.5 yes (BAAI); Code Llama-70B no (same developer as its parent).
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?model ?substantiallyModified
+       (GROUP_CONCAT(DISTINCT ?devName; separator="; ") AS ?developer)
+WHERE {
+  VALUES ?model { "Emu3.5"@en "Code Llama-70B"@en }
+  ?m rdfs:label ?model ;
+     aim:developedBy/rdfs:label ?devName .
+  BIND (EXISTS { ?m a aim:SubstantiallyModifiedModel } AS ?substantiallyModified)
+}
+GROUP BY ?model ?substantiallyModified

@@ -1,0 +1,10 @@
+# FCQ2: Is fine-tuning represented as an event, or as a relationship between two models?
+# Expected: owl:ObjectProperty and owl:AsymmetricProperty (a relationship), and no fine-tuning event class.
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?kindOfThing WHERE { aim:fineTunedFrom a ?kindOfThing }

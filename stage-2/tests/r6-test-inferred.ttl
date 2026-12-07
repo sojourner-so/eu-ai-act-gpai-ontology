@@ -1,0 +1,116 @@
+@prefix : <http://example.org/cmm304/r6-test-inferred#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/cmm304/r6-test-inferred> .
+
+<http://example.org/cmm304/r6-test-inferred> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/cmm304/r6-test#hasComplianceDeadline
+<http://example.org/cmm304/r6-test#hasComplianceDeadline> rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/cmm304/r6-test#deadlineDate
+<http://example.org/cmm304/r6-test#deadlineDate> rdf:type owl:DatatypeProperty .
+
+
+###  http://example.org/cmm304/r6-test#releaseDate
+<http://example.org/cmm304/r6-test#releaseDate> rdf:type owl:DatatypeProperty .
+
+
+###  http://example.org/cmm304/r6-test#trainingCompute
+<http://example.org/cmm304/r6-test#trainingCompute> rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/cmm304/r6-test#AIModel
+<http://example.org/cmm304/r6-test#AIModel> rdf:type owl:Class .
+
+
+###  http://example.org/cmm304/r6-test#AboveThresholdDecimal
+<http://example.org/cmm304/r6-test#AboveThresholdDecimal> rdf:type owl:Class ;
+                                                          rdfs:subClassOf <http://example.org/cmm304/r6-test#AIModel> .
+
+
+###  http://example.org/cmm304/r6-test#AboveThresholdDouble
+<http://example.org/cmm304/r6-test#AboveThresholdDouble> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://example.org/cmm304/r6-test#AIModel> .
+
+
+###  http://example.org/cmm304/r6-test#ComplianceDeadline
+<http://example.org/cmm304/r6-test#ComplianceDeadline> rdf:type owl:Class .
+
+
+###  http://example.org/cmm304/r6-test#EarlierModel
+<http://example.org/cmm304/r6-test#EarlierModel> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://example.org/cmm304/r6-test#AIModel> .
+
+
+###  http://example.org/cmm304/r6-test#LaterModel
+<http://example.org/cmm304/r6-test#LaterModel> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://example.org/cmm304/r6-test#AIModel> .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/cmm304/r6-test#BoundaryModel
+<http://example.org/cmm304/r6-test#BoundaryModel> rdf:type owl:NamedIndividual ,
+                                                           <http://example.org/cmm304/r6-test#AIModel> ,
+                                                           <http://example.org/cmm304/r6-test#LaterModel> ;
+                                                  <http://example.org/cmm304/r6-test#hasComplianceDeadline> <http://example.org/cmm304/r6-test#Deadline2025> ;
+                                                  <http://example.org/cmm304/r6-test#releaseDate> "2025-08-02T00:00:00Z"^^xsd:dateTime .
+
+
+###  http://example.org/cmm304/r6-test#Deadline2025
+<http://example.org/cmm304/r6-test#Deadline2025> rdf:type owl:NamedIndividual ,
+                                                          <http://example.org/cmm304/r6-test#ComplianceDeadline> ;
+                                                 <http://example.org/cmm304/r6-test#deadlineDate> "2025-08-02T00:00:00Z"^^xsd:dateTime .
+
+
+###  http://example.org/cmm304/r6-test#Deadline2027
+<http://example.org/cmm304/r6-test#Deadline2027> rdf:type owl:NamedIndividual ,
+                                                          <http://example.org/cmm304/r6-test#ComplianceDeadline> ;
+                                                 <http://example.org/cmm304/r6-test#deadlineDate> "2027-08-02T00:00:00Z"^^xsd:dateTime .
+
+
+###  http://example.org/cmm304/r6-test#Emu3_5
+<http://example.org/cmm304/r6-test#Emu3_5> rdf:type owl:NamedIndividual ,
+                                                    <http://example.org/cmm304/r6-test#AIModel> ,
+                                                    <http://example.org/cmm304/r6-test#AboveThresholdDouble> ,
+                                                    <http://example.org/cmm304/r6-test#LaterModel> ;
+                                           <http://example.org/cmm304/r6-test#hasComplianceDeadline> <http://example.org/cmm304/r6-test#Deadline2025> ;
+                                           <http://example.org/cmm304/r6-test#releaseDate> "2025-10-30T00:00:00Z"^^xsd:dateTime ;
+                                           <http://example.org/cmm304/r6-test#trainingCompute> "9.86736E24"^^xsd:double .
+
+
+###  http://example.org/cmm304/r6-test#GPT4_Mar2023
+<http://example.org/cmm304/r6-test#GPT4_Mar2023> rdf:type owl:NamedIndividual ,
+                                                          <http://example.org/cmm304/r6-test#AIModel> ,
+                                                          <http://example.org/cmm304/r6-test#AboveThresholdDecimal> ,
+                                                          <http://example.org/cmm304/r6-test#EarlierModel> ;
+                                                 <http://example.org/cmm304/r6-test#hasComplianceDeadline> <http://example.org/cmm304/r6-test#Deadline2027> ;
+                                                 <http://example.org/cmm304/r6-test#releaseDate> "2023-03-15T00:00:00Z"^^xsd:dateTime ;
+                                                 <http://example.org/cmm304/r6-test#trainingCompute> 21000000000000000000000000 .
+
+
+###  http://example.org/cmm304/r6-test#NoDateModel
+<http://example.org/cmm304/r6-test#NoDateModel> rdf:type owl:NamedIndividual ,
+                                                         <http://example.org/cmm304/r6-test#AIModel> .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

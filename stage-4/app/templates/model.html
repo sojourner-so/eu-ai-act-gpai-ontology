@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ m.name }}</h1>
+<table>
+<tr><th>Categories (rules R1 to R5)</th><td>{{ cats|join(", ") or "none" }}</td></tr>
+<tr><th>Compliance deadline (R6)</th><td>{{ deadline[:10] if deadline else "none" }}</td></tr>
+<tr><th>Training compute (FLOP)</th><td>{{ m.compute }}</td></tr>
+<tr><th>Fine-tune compute (FLOP)</th><td>{{ m.ftCompute }}</td></tr>
+<tr><th>Release date</th><td>{{ m.release[:10] }}</td></tr>
+<tr><th>Release type</th><td>{{ m.rt.split("#")[-1] }}</td></tr>
+<tr><th>Confidence</th><td>{{ m.conf.split("#")[-1] }}</td></tr>
+<tr><th>Developers</th><td>{{ m.orgs }}</td></tr>
+<tr><th>Fine-tuned from</th><td>{{ m.parents }}</td></tr>
+</table>
+<a href="{{ url_for('edit_model', iri=iri) }}"><button>Edit</button></a>
+<form method="post" action="{{ url_for('delete_model') }}" style="display:inline"
+ onsubmit="return confirm('Delete this model and all links to it?')">
+<input type="hidden" name="iri" value="{{ iri }}"><button>Delete</button></form>
+<p class="muted">{{ iri }}</p>{% endblock %}

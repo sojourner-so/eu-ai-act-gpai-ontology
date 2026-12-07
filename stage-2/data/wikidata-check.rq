@@ -1,0 +1,5 @@
+# Paste into https://query.wikidata.org . Every row should show matching names.
+SELECT ?item ?epochName ?wikidataLabel WHERE {
+  VALUES (?item ?epochName) { (wd:Q408 "Australia") (wd:Q40 "Austria") (wd:Q31 "Belgium") (wd:Q219 "Bulgaria") (wd:Q16 "Canada") (wd:Q148 "China") (wd:Q213 "Czechia") (wd:Q33 "Finland") (wd:Q142 "France") (wd:Q183 "Germany") (wd:Q41 "Greece") (wd:Q8646 "Hong Kong") (wd:Q28 "Hungary") (wd:Q668 "India") (wd:Q252 "Indonesia") (wd:Q801 "Israel") (wd:Q17 "Japan") (wd:Q822 "Lebanon") (wd:Q55 "Netherlands") (wd:Q20 "Norway") (wd:Q36 "Poland") (wd:Q159 "Russia") (wd:Q851 "Saudi Arabia") (wd:Q334 "Singapore") (wd:Q884 "South Korea") (wd:Q29 "Spain") (wd:Q34 "Sweden") (wd:Q39 "Switzerland") (wd:Q865 "Taiwan") (wd:Q869 "Thailand") (wd:Q212 "Ukraine") (wd:Q878 "United Arab Emirates") (wd:Q145 "United Kingdom") (wd:Q30 "United States of America") }
+  ?item rdfs:label ?wikidataLabel . FILTER(lang(?wikidataLabel) = "en")
+}

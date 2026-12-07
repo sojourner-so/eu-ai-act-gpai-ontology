@@ -1,0 +1,155 @@
+@prefix :     <http://example.org/cmm304/r6-test#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Stage 2 risk test, 27 Nov 2026. A throwaway test file, not part of the ontology.
+# Part 1: can HermiT sort models by release date (xsd:dateTime facets)?
+# Part 2: can it then give each model its deadline, (a) as a date value, (b) as a named individual?
+# Part 3: does a compute value typed xsd:double match an xsd:decimal threshold, and the reverse?
+
+<http://example.org/cmm304/r6-test> a owl:Ontology ;
+    rdfs:comment "Throwaway reasoner test for rule R6 (compliance deadline) and compute datatypes."@en .
+
+#################### Classes
+
+:AIModel a owl:Class ;
+    rdfs:label "AI model"@en .
+
+:ComplianceDeadline a owl:Class ;
+    rdfs:label "compliance deadline"@en .
+
+# R6, first half: released before 2 August 2025 -> deadline 2 August 2027
+:EarlierModel a owl:Class ;
+    rdfs:label "model released before 2 August 2025"@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :AIModel
+            [ a owl:Restriction ;
+              owl:onProperty :releaseDate ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:dateTime ;
+                  owl:withRestrictions ( [ xsd:maxExclusive "2025-08-02T00:00:00Z"^^xsd:dateTime ] )
+              ] ]
+        )
+    ] ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty :complianceDeadline ;
+          owl:hasValue "2027-08-02T00:00:00Z"^^xsd:dateTime ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasComplianceDeadline ;
+          owl:hasValue :Deadline2027 ] .
+
+# R6, second half: released on or after 2 August 2025 -> deadline 2 August 2025
+:LaterModel a owl:Class ;
+    rdfs:label "model released on or after 2 August 2025"@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :AIModel
+            [ a owl:Restriction ;
+              owl:onProperty :releaseDate ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:dateTime ;
+                  owl:withRestrictions ( [ xsd:minInclusive "2025-08-02T00:00:00Z"^^xsd:dateTime ] )
+              ] ]
+        )
+    ] ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty :complianceDeadline ;
+          owl:hasValue "2025-08-02T00:00:00Z"^^xsd:dateTime ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasComplianceDeadline ;
+          owl:hasValue :Deadline2025 ] .
+
+# Part 3: the same threshold (10^23 FLOP) written in two datatypes
+:AboveThresholdDecimal a owl:Class ;
+    rdfs:label "above 10^23 FLOP (decimal threshold)"@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :AIModel
+            [ a owl:Restriction ;
+              owl:onProperty :trainingCompute ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:decimal ;
+                  owl:withRestrictions ( [ xsd:minExclusive "100000000000000000000000"^^xsd:decimal ] )
+              ] ]
+        )
+    ] .
+
+:AboveThresholdDouble a owl:Class ;
+    rdfs:label "above 10^23 FLOP (double threshold)"@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :AIModel
+            [ a owl:Restriction ;
+              owl:onProperty :trainingCompute ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:double ;
+                  owl:withRestrictions ( [ xsd:minExclusive "1.0E23"^^xsd:double ] )
+              ] ]
+        )
+    ] .
+
+#################### Properties
+
+:releaseDate a owl:DatatypeProperty ;
+    rdfs:label "release date"@en ;
+    rdfs:domain :AIModel ;
+    rdfs:range xsd:dateTime .
+
+:complianceDeadline a owl:DatatypeProperty ;
+    rdfs:label "compliance deadline (date value)"@en ;
+    rdfs:range xsd:dateTime .
+
+:hasComplianceDeadline a owl:ObjectProperty ;
+    rdfs:label "has compliance deadline (individual)"@en ;
+    rdfs:range :ComplianceDeadline .
+
+:deadlineDate a owl:DatatypeProperty ;
+    rdfs:label "deadline date"@en ;
+    rdfs:domain :ComplianceDeadline ;
+    rdfs:range xsd:dateTime .
+
+# No range on purpose: Part 3 gives it a decimal value on one model and a double on another.
+:trainingCompute a owl:DatatypeProperty ;
+    rdfs:label "training compute (FLOP)"@en .
+
+#################### Individuals
+
+:Deadline2025 a owl:NamedIndividual , :ComplianceDeadline ;
+    rdfs:label "2 August 2025"@en ;
+    :deadlineDate "2025-08-02T00:00:00Z"^^xsd:dateTime .
+
+:Deadline2027 a owl:NamedIndividual , :ComplianceDeadline ;
+    rdfs:label "2 August 2027"@en ;
+    :deadlineDate "2027-08-02T00:00:00Z"^^xsd:dateTime .
+
+# Real Epoch rows (all_ai_models.csv, downloaded 22 Nov 2026)
+:GPT4_Mar2023 a owl:NamedIndividual , :AIModel ;
+    rdfs:label "GPT-4 (Mar 2023)"@en ;
+    :releaseDate "2023-03-15T00:00:00Z"^^xsd:dateTime ;
+    :trainingCompute "21000000000000000000000000"^^xsd:decimal .
+
+:Emu3_5 a owl:NamedIndividual , :AIModel ;
+    rdfs:label "Emu3.5"@en ;
+    :releaseDate "2025-10-30T00:00:00Z"^^xsd:dateTime ;
+    :trainingCompute "9.86736E24"^^xsd:double .
+
+# Made-up test cases
+:BoundaryModel a owl:NamedIndividual , :AIModel ;
+    rdfs:label "boundary test: released exactly 2 August 2025"@en ;
+    :releaseDate "2025-08-02T00:00:00Z"^^xsd:dateTime .
+
+:NoDateModel a owl:NamedIndividual , :AIModel ;
+    rdfs:label "open-world test: no release date recorded"@en .

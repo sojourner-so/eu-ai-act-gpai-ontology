@@ -1,0 +1,13 @@
+# SCQ2: What types of release can an AI model have?
+# Expected: 5 (API access, hosted access, open weights non-commercial / restricted / unrestricted).
+PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?releaseType ?label WHERE {
+  ?releaseType a aim:ReleaseType ; rdfs:label ?label .
+}
+ORDER BY ?label
