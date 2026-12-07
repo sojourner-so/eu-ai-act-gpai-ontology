@@ -465,7 +465,8 @@ A rerunnable script measures each dimension (`stage-3/scripts/quality_metrics.py
 
 | Tool | Before | After | Changes |
 |---|---|---|---|
-| FOOPS! | 72% | 86% | Version IRI, citation, publisher |
+| FOOPS! (file) | 72% | 86% | Version IRI, citation, publisher |
+| FOOPS! (GitHub URL) | not run | 60% | Accessible now tested; failures trace to the unpublished namespace and no registry entry |
 | OOPS! | Important pitfalls | Minor pitfalls | Labels, definitions and PROV-O domains and ranges on reused terms |
 
 ```turtle
