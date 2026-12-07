@@ -1,5 +1,5 @@
 # MpCQ1: Is every AI model necessarily developed by at least one organisation?
-# Part 1 (schema): expected true. Part 2 is in mpcq1-data.rq.
+# Expected: true (schema axiom). The data check is MpCQ1 part 2.
 PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

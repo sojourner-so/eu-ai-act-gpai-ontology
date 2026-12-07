@@ -1,25 +1,18 @@
-Models: 1562, already done: 815, to do: 747
-50 models checked at 12.0 s
-100 models checked at 19.0 s
-150 models checked at 29.3 s
-200 models checked at 35.8 s
-250 models checked at 41.9 s
-300 models checked at 50.2 s
-350 models checked at 75.9 s
-400 models checked at 84.9 s
-450 models checked at 94.6 s
-500 models checked at 99.6 s
-550 models checked at 102.4 s
-600 models checked at 108.0 s
-650 models checked at 112.1 s
-700 models checked at 120.9 s
-747 models checked at 127.9 s
+Models: 1562, already done: 1163, to do: 399
+50 models checked at 11.0 s
+100 models checked at 17.3 s
+150 models checked at 21.0 s
+200 models checked at 23.2 s
+250 models checked at 26.7 s
+300 models checked at 29.4 s
+350 models checked at 35.0 s
+399 models checked at 40.0 s
 RESULT: complete
-subClassOf links: 22
+subClassOf links: 23
 GeneralPurposeAIModel: 330
 OpenSourceExemptModel: 150
 hasComplianceDeadline Deadline2025: 74
 hasComplianceDeadline Deadline2027: 256
 FineTunedModel: 442
 SystemicRiskModel: 25
-Total time this run 127.9 s. Output: stage-2/data/aim-inferred.ttl
+Total time this run 40.0 s. Output: stage-2/data/aim-inferred.ttl

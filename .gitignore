@@ -222,3 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .DS_Store
+
+# Reasoner resume state (recreated by stage-2/scripts/reason.sh)
+stage-2/data/reasoning-progress.txt

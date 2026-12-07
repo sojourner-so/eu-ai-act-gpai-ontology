@@ -1,11 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>AI models under the EU AI Act GPAI rules</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#111}
-nav a{margin-right:1rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#111;line-height:1.4}
+nav{padding-bottom:.75rem;border-bottom:1px solid #ddd;margin-bottom:1rem} nav a{margin-right:1.25rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
 th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;font-size:.9rem;vertical-align:top}
-th{background:#f2f2f2} .muted{color:#666} .flash{background:#eef;padding:.5rem;margin:.5rem 0}
-pre{background:#f7f7f7;padding:.75rem;overflow-x:auto;font-size:.8rem} label{display:block;margin-top:.6rem}
+th{background:#f2f2f2} .muted{color:#666} .flash{background:#fdecea;border:1px solid #f5c2c0;padding:.5rem .75rem;margin:.5rem 0;border-radius:6px}
+pre{background:#f7f7f7;padding:.75rem;overflow-x:auto;font-size:.8rem}
+.form{max-width:760px} .field{margin:1rem 0;flex:1} .row{display:flex;gap:1.25rem}
+.form label,.lab{display:block;font-weight:600;margin-bottom:.3rem}
+.form input:not([type=checkbox]),.form select{width:100%;box-sizing:border-box;font:inherit;padding:.45rem .55rem;
+  border:1px solid #bbb;border-radius:6px;background:#fff}
+.form select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:2rem;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);
+  background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.form select[multiple]{border-top-left-radius:0;border-top-right-radius:0;margin-top:-1px;padding:.2rem}
+.form select[multiple] option{padding:.25rem .35rem;border-radius:4px}
+.form select[multiple] option:checked{background:#dbe7ff}
+.form input.filter{border-bottom-left-radius:0;border-bottom-right-radius:0;background:#f7f7f7}
+.form input:focus,.form select:focus{outline:2px solid #3b6fd8;outline-offset:1px}
+.hint{color:#666;font-size:.85rem;margin:.3rem 0 0} .chosen{font-size:.9rem;margin:.25rem 0 0;color:#1d3f8f}
+.checks{display:flex;gap:1.25rem} .form label.check{display:inline-flex;align-items:center;gap:.35rem;font-weight:400;margin:0}
+button.primary{font:inherit;font-weight:600;padding:.55rem 1.4rem;border:0;border-radius:6px;background:#2f5bd3;color:#fff;cursor:pointer}
+button.primary:hover{background:#244bb4}
 </style></head><body>
 <nav><a href="{{ url_for('index') }}">Competency questions</a><a href="{{ url_for('models') }}">Models</a>
 <a href="{{ url_for('create_model') }}">Add model</a><a href="{{ url_for('countries') }}">Countries (Wikidata)</a></nav>

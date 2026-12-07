@@ -194,7 +194,7 @@ Sources become `rdfs:isDefinedBy` annotations. Direction traces the middle-out p
 
 The diagram uses Chowlk (Chávez-Feria et al., 2022), a UML-based notation for OWL; its editable source is `stage-1/conceptual-model.drawio`.
 
-<!-- Diagram image removed 6 Dec: re-export from stage-1/conceptual-model.drawio when the diagram is final -->
+![Conceptual model](stage-1/conceptual-model.png)
 
 
 ## 4. Design patterns and reuse

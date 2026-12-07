@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block body %}
 <h1>Competency questions</h1>
 <p>Each button runs the SPARQL query used in Stage 3 against the knowledge graph.</p>
-<table><tr><th>Question</th><th>Expected (recorded before running)</th><th></th></tr>
+<table><tr><th>Question</th><th>Expected</th><th></th></tr>
 {% for c in cqs %}<tr><td>{{ c.title }}</td><td class="muted">{{ c.expected }}</td>
 <td><a href="{{ url_for('run_cq', cq_id=c.id) }}"><button>Run</button></a></td></tr>{% endfor %}
 </table>{% endblock %}

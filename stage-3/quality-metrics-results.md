@@ -5,7 +5,7 @@
 | Understandability | Schema terms with an English label and a definition (rdfs:comment) | 46/46 (100.0%) |
 | Understandability | Schema terms with a source (rdfs:isDefinedBy) | 46/46 (100.0%) |
 | Understandability | Data individuals with a label | 2029/2029 (100.0%) |
-| Schema completeness | Schema classes and properties never used (aim-data.ttl + aim-inferred.ttl) | 1: SubstantiallyModifiedModel |
+| Schema completeness | Schema classes and properties never used (aim-data.ttl + aim-inferred.ttl) | 1: SubstantiallyModifiedModel; SubstantiallyModifiedModel is assigned only by rule R3 in Fuseki (1 model, Emu3.5) |
 | Property completeness | In-scope models with a developer | 1528/1539 (99.3%) |
 | Property completeness | In-scope models with a training compute | 641/1539 (41.7%) |
 | Property completeness | In-scope models with a release date | 1539/1539 (100.0%) |
@@ -27,3 +27,5 @@
 | Conciseness | Model labels used by more than one individual | Magistral Small 1.1 (2), Magistral Medium 1.1 (2) |
 | Representativeness | Country of developers of general-purpose-level models (model counted once per country) | China 146, United States of America 127, South Korea 19, France 9 (of 330) |
 | Representativeness | Languages of labels and definitions | English only |
+| Population completeness | Real-world coverage of AI models | Not measured: no independent reference list exists; coverage is Epoch's |
+| Population completeness | Epoch's published list of models above 10^25 FLOP (33, June 2025) found as systemic-risk models | 12/33; 15 have no compute figure in the dataset; 5 out of scope (unreleased or no text output); 1 below 10^25 (stage-3/population-check.md) |

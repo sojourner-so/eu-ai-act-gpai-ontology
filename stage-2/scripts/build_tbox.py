@@ -185,12 +185,36 @@ def main():
         f'    vann:preferredNamespaceUri "{NS}"']))
 
     out.append("""# External terms used in alignments (referenced, not imported)
-prov:Entity a owl:Class .
-prov:Organization a owl:Class .
+# Labels and PROV-O's own domains and ranges restated after the OOPS! scan of 7 Dec 2026 (P08, P11; comments added after run 2)
+prov:Entity a owl:Class ;
+    rdfs:label "Entity (PROV-O)"@en ;
+    rdfs:comment "Term reused from PROV-O, where it is defined. Referenced, not imported."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:Agent a owl:Class ;
+    rdfs:label "Agent (PROV-O)"@en ;
+    rdfs:comment "Term reused from PROV-O, where it is defined. Referenced, not imported."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:Organization a owl:Class ;
+    rdfs:label "Organization (PROV-O)"@en ;
+    rdfs:comment "Term reused from PROV-O, where it is defined. Referenced, not imported."@en ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
 obo:IAO_0000030 a owl:Class ;
-    rdfs:label "information content entity (IAO)"@en .
-prov:wasDerivedFrom a owl:ObjectProperty .
-prov:wasAttributedTo a owl:ObjectProperty .
+    rdfs:label "information content entity (IAO)"@en ;
+    rdfs:comment "Term reused from the Information Artifact Ontology (IAO), where it is defined. Referenced, not imported."@en ;
+    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/iao.owl> .
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "was derived from (PROV-O)"@en ;
+    rdfs:comment "Term reused from PROV-O, where it is defined. Referenced, not imported."@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range prov:Entity ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:wasAttributedTo a owl:ObjectProperty ;
+    rdfs:label "was attributed to (PROV-O)"@en ;
+    rdfs:comment "Term reused from PROV-O, where it is defined. Referenced, not imported."@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range prov:Agent ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
 skos:closeMatch a owl:AnnotationProperty .
 dcterms:source a owl:AnnotationProperty .
 """)

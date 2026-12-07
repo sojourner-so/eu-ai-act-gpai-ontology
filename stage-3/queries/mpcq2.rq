@@ -1,5 +1,5 @@
 # MpCQ2: Is every general-purpose AI model necessarily one that generates text, speech, images or video?
-# Expected: true (rule R1 requires an output modality); and 0 general-purpose models without one (see comment below).
+# Expected: true (rule R1 requires an output modality); a separate data check finds 0 general-purpose models without one.
 # Data check: SELECT (COUNT(?m) AS ?n) WHERE { ?m a aim:GeneralPurposeAIModel FILTER NOT EXISTS { ?m aim:generates ?x } }  -> 0
 PREFIX aim: <http://www.semanticweb.org/solomonodubanjo/ontologies/2026/11/aim#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
