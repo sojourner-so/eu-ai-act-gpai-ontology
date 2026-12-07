@@ -2,13 +2,15 @@
 
 ## 1. Aim and functionality
 
+The application lets compliance teams and researchers run every competency question, manage model records with the rules re-applied after each change, and check country facts against Wikidata.
+
 | Page | Function |
 |---|---|
 | Competency questions | One button per CQ; runs its Stage 3 SPARQL file and shows the expected answer beside the result |
 | Models | Search, view, edit, delete |
 | Add model | Create, then rules R1 to R6 re-applied to that model |
 | Countries (Wikidata) | Federated query to Wikidata |
-| Setup and checks | `stage-4/README.md`: Fuseki 4.10.0, Flask 3.1.3, SPARQLWrapper 2.0.0; `stage-4/crud_test.py` checks create, edit and delete live |
+| Setup and checks | root `README.md`: Fuseki 4.10.0, Flask 3.1.3, SPARQLWrapper 2.0.0; `stage-4/crud_test.py` checks create, edit and delete live |
 
 ![Competency questions page](stage-4/screenshots/01-competency-questions.png)
 
